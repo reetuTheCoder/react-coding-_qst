@@ -11,7 +11,6 @@ function App() {
 
   const login = async (email, password) => {
     setLoading(true);
-    // API call
     const userData = await fakeAuthAPI(email, password);
     setUser(userData);
     setLoading(false);

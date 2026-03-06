@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
 
-
-let users = ["reetu", "geeta", "sunita", "shivanya", "shivi", "shivi", "roshni"]
+let users = [
+  "reetu",
+  "geeta",
+  "sunita",
+  "shivanya",
+  "shivi",
+  "shivi",
+  "roshni",
+];
 const DebounceComp = () => {
   const [searchQry, setSearchQry] = useState("");
   const [debounce, setDebounce] = useState("");
@@ -23,11 +30,9 @@ const DebounceComp = () => {
     };
   }, [searchQry]);
 
-
-  const filteredUser = users.filter((user)=> {
-    console.log(user);
-    
-  })
+  const filteredUser = users.filter((user) =>
+    user.toLowerCase().includes(debounce.toLowerCase()),
+  );
 
   return (
     <div>
@@ -39,6 +44,12 @@ const DebounceComp = () => {
         value={searchQry}
         onChange={handleSearch}
       />
+
+      <ul>
+        {filteredUser.map((user, index) => (
+          <li key={index}>{user}</li>
+        ))}
+      </ul>
     </div>
   );
 };

@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef } from "react";
 
+const useDebounce = (fn, delay) => {
+  let timeRef = useRef(null);
 
-const useDebounce = (value, delay) => {
-  const [debounce, setDebounce] = useState(value);
+  // let value = timeRef.current;
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebounce(value);
-      console.log("debounce value", value);
+  const debounce = (...agrs) => {
+    if (timeRef.current) {
+      clearTimeout(timeRef.current);
+    }
+    timeRef.current = setTimeout(() => {
+      fn(...agrs);
     }, delay);
+  };
 
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [value, delay]);
   return debounce;
 };
 

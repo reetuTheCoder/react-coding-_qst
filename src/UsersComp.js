@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import useDebounce from "./useDebounce";
 
 let users = [
@@ -13,18 +13,22 @@ let users = [
 
 const UsersComp = () => {
   const [searchQry, setSearchQry] = useState("");
+  const [filteredUsers, setFilteredUsers] = useState(users);
 
-  let debounceVal = useDebounce(searchQry, 500);
+  const searchUsers = (value) => {
+    const result = users.filter((user) =>
+      user.toLowerCase().includes(value.toLowerCase()),
+    );
+    setFilteredUsers(result);
+  };
+  let debounceVal = useDebounce(searchUsers, 500);
 
   const handleSearch = (e) => {
     const typedata = e.target.value;
     // console.log("value:", typedata);
     setSearchQry(typedata);
+    debounceVal(typedata);
   };
-
-  const filteredUser = users.filter((user) =>
-    user.toLowerCase().includes(debounceVal.toLowerCase()),
-  );
 
   return (
     <div>
@@ -37,7 +41,7 @@ const UsersComp = () => {
       />
 
       <ul>
-        {filteredUser.map((user, index) => (
+        {filteredUsers.map((user, index) => (
           <li key={index}>{user}</li>
         ))}
       </ul>
